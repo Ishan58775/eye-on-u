@@ -52,20 +52,20 @@ fest_slug=$(echo "$fest" | tr '[:upper:]' '[:lower:]' | tr ' ' '_')
 # Update festival name in camera.html
 sed -i "s|⭐ Happy .* ⭐|⭐ Happy $(echo "$fest" | sed 's/[&/\]/\\&/g') ⭐|g" camera.html
 
-# Start PHP Server
-echo -e "${yellow}\n[+] Starting PHP server on localhost:8080${reset}"
+# Start PHP Server on 127.0.0.1:8000 with opcache disabled
+echo -e "${yellow}\n[+] Starting PHP server on 127.0.0.1:8000${reset}"
 mkdir -p logs
-killall php >/dev/null 2>&1
-php -S 127.0.0.1:8080 >/dev/null 2>&1 &
+(killall php || pkill -f "php -S") >/dev/null 2>&1
+php -d opcache.enable=0 -d opcache.enable_cli=0 -S 127.0.0.1:8000 >/dev/null 2>&1 &
 sleep 3
 
 # Tunnel Setup
 link=""
 if [[ $opt == 2 ]]; then
     echo -e "${yellow}[+] Starting Cloudflared tunnel...${reset}"
-    killall cloudflared >/dev/null 2>&1
+    (killall cloudflared || pkill -f cloudflared) >/dev/null 2>&1
     rm -f .clflog
-    cloudflared tunnel --url http://localhost:8080 > .clflog 2>&1 &
+    cloudflared tunnel --url http://127.0.0.1:8000 > .clflog 2>&1 &
     sleep 5
 
     echo -e "${yellow}[+] Fetching Cloudflared link...${reset}"
@@ -79,9 +79,9 @@ if [[ $opt == 2 ]]; then
 
 elif [[ $opt == 3 ]]; then
     echo -e "${yellow}[+] Starting Serveo.net (SSH Tunnel)...${reset}"
-    killall ssh >/dev/null 2>&1
+    (killall ssh || pkill -f "serveo.net") >/dev/null 2>&1
     rm -f .servolog
-    ssh -o StrictHostKeyChecking=no -R 80:localhost:8080 serveo.net > .servolog 2>&1 &
+    ssh -o StrictHostKeyChecking=no -R 80:127.0.0.1:8000 serveo.net > .servolog 2>&1 &
     sleep 7
 
     echo -e "${yellow}[+] Fetching public link from Serveo...${reset}"
@@ -98,7 +98,7 @@ elif [[ $opt == 3 ]]; then
         exit 1
     fi
 else
-    link="http://localhost:8080"
+    link="http://127.0.0.1:8000"
 fi
 
 # Show Link
