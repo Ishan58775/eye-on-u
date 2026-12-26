@@ -23,6 +23,7 @@ git clone [https://github.com/Ishan58775/eye-on-u.git](https://github.com/Ishan5
 cd eye-on-u
 chmod +x start.sh
 bash start.sh
+##
  ### 2. Kali Linux
 Bash
 sudo apt update
