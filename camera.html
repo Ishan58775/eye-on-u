@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172554">
+  <title>Eye on U — Camera Demo</title>
+  <style>
+    :root { color-scheme: light; font-family: system-ui, sans-serif; background: #f1f5f9; color: #172033; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1.5rem; box-sizing: border-box; }
+    main { width: min(100%, 42rem); padding: 2rem; background: white; border-radius: 1rem; box-shadow: 0 1rem 3rem #0f172a18; box-sizing: border-box; }
+    h1 { margin-top: 0; color: #1d4ed8; }
+    video { display: block; width: 100%; max-height: 60vh; margin: 1rem 0; background: #0f172a; border-radius: .75rem; }
+    button { padding: .75rem 1rem; margin-right: .5rem; border: 0; border-radius: .5rem; color: white; background: #1d4ed8; font: inherit; font-weight: 700; cursor: pointer; }
+    button[hidden], video[hidden] { display: none; }
+    #stop { background: #b91c1c; }
+    #status { min-height: 1.5em; }
+    a { color: #1d4ed8; }
+    :focus-visible { outline: 3px solid #f59e0b; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Camera permission demo</h1>
+    <p>Press <strong>Start camera</strong> to see your browser's permission prompt. Your live preview stays on this device. This page does not capture, record, or transmit images.</p>
+    <button id="start" type="button">Start camera</button>
+    <button id="stop" type="button" hidden>Stop camera</button>
+    <p id="status" role="status" aria-live="polite">Camera is off.</p>
+    <video id="preview" autoplay playsinline muted hidden></video>
+    <p><a href="index.html">Back</a></p>
+  </main>
+  <script>
+    const startButton = document.querySelector('#start');
+    const stopButton = document.querySelector('#stop');
+    const preview = document.querySelector('#preview');
+    const status = document.querySelector('#status');
+    let stream;
+
+    function stopCamera() {
+      if (stream) {
+        stream.getTracks().forEach(track => track.stop());
+        stream = undefined;
+      }
+      preview.srcObject = null;
+      preview.hidden = true;
+      startButton.hidden = false;
+      stopButton.hidden = true;
+      status.textContent = 'Camera is off.';
+    }
+
+    startButton.addEventListener('click', async () => {
+      if (!navigator.mediaDevices?.getUserMedia) {
+        status.textContent = 'Camera access is unavailable. Open this page on localhost or HTTPS in a browser that supports camera access.';
+        return;
+      }
+      startButton.disabled = true;
+      status.textContent = 'Waiting for camera permission…';
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        preview.srcObject = stream;
+        preview.hidden = false;
+        startButton.hidden = true;
+        stopButton.hidden = false;
+        status.textContent = 'Camera is on. The preview stays in this browser; nothing is recorded or sent.';
+      } catch (error) {
+        status.textContent = error.name === 'NotAllowedError'
+          ? 'Camera permission was not granted. You can choose to try again.'
+          : 'Could not start the camera. Check that a camera is available and try again.';
+      } finally {
+        startButton.disabled = false;
+      }
+    });
+
+    stopButton.addEventListener('click', stopCamera);
+    window.addEventListener('pagehide', stopCamera);
+  </script>
+</body>
+</html>
