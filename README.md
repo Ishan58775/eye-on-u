@@ -9,7 +9,7 @@ The camera preview starts only after the visitor presses **Start camera** and gr
 Requires Python 3. From the project directory:
 
 ```bash
-./start.sh
+sh start.sh
 ```
 
 Then open <http://127.0.0.1:8080> in your browser. You can also run `python3 -m http.server 8080 --bind 127.0.0.1` directly.
