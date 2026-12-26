@@ -1,14 +1,19 @@
 # Eye on U 👁️
 
-**Eye on U** is an educational demonstration created by **ishan58775** to show how browser camera permission prompts, local web servers, and public tunneling work during security awareness and ethical testing exercises.
+**Eye on U** is an educational demonstration created by **ishan58775** to illustrate how browser camera permission prompts, client-side capture scripts, local PHP endpoints, and tunneling tools work during security awareness and authorized testing exercises.
 
-> ⚠️ Warning: Use this project strictly for educational demonstrations and authorized testing on devices or environments you own or have explicit permission to test. Unauthorized monitoring or recording violates privacy laws and platform rules. **ishan58775** assumes no liability for misuse.
+> ⚠️ Warning: Use this project strictly on devices or environments you own or have explicit permission to test. Unauthorized monitoring or recording violates privacy laws and platform rules. **ishan58775** assumes no liability for misuse.
 
 ---
 
 ## 📌 Description
 
-**Eye on U** demonstrates a greeting-page flow (`index.html` and `camera.html`) paired with a local PHP capture endpoint (`server.php`) and a launcher script (`start.sh`). When a user visits the page in a browser and grants camera access when prompted, frames are sent to `server.php` and saved under `logs/`.
+**Eye on U** pairs a customizable greeting page flow with a local PHP capture endpoint and a terminal launcher script:
+
+- **`index.html`:** Prompts for a visitor name and redirects to `camera.html?name=...`.
+- **`camera.html`:** Displays a customizable greeting page, reads the `name` query parameter, requests browser camera permission via `navigator.mediaDevices.getUserMedia`, and posts frames to `server.php` when allowed.
+- **`server.php`:** Receives JSON image payloads via `POST`, decodes base64 PNG data, and saves files under `logs/`.
+- **`start.sh`:** Checks dependencies, displays the project banner, lets you select a tunnel mode (`localhost`, `cloudflared`, or `serveo.net`), updates the festival line in `camera.html`, starts the PHP server on `127.0.0.1:8080`, and watches `logs/` for new files.
 
 ---
 
@@ -16,48 +21,152 @@
 
 ### 1. Termux (Android)
 
+**Step 1:** Update packages and upgrade existing tools.
+
 ```bash
 pkg update && pkg upgrade -y
+```
+
+**Step 2:** Install required packages.
+
+```bash
 pkg install -y php openssh wget figlet inotify-tools cloudflared git
+```
+
+**Step 3:** Clone the repository.
+
+```bash
 git clone [https://github.com/Ishan58775/eye-on-u.git](https://github.com/Ishan58775/eye-on-u.git)
+```
+
+**Step 4:** Enter the project folder.
+
+```bash
 cd eye-on-u
+```
+
+**Step 5:** Make `start.sh` executable.
+
+```bash
 chmod +x start.sh
+```
+
+**Step 6:** Run the script.
+
+```bash
 bash start.sh
-##
- ### 2. Kali Linux
-Bash
+```
+
+---
+
+### 2. Kali Linux
+
+**Step 1:** Update the APT package list.
+
+```bash
 sudo apt update
+```
+
+**Step 2:** Install required packages.
+
+```bash
 sudo apt install -y php openssh-client wget figlet inotify-tools git psmisc curl
+```
+
+**Step 3:** Clone the repository.
+
+```bash
 git clone [https://github.com/Ishan58775/eye-on-u.git](https://github.com/Ishan58775/eye-on-u.git)
+```
+
+**Step 4:** Enter the project folder.
+
+```bash
 cd eye-on-u
+```
+
+**Step 5:** Make `start.sh` executable.
+
+```bash
 chmod +x start.sh
+```
+
+**Step 6:** Run the script.
+
+```bash
 bash start.sh
-If you use the Cloudflare tunnel option on Kali, install cloudflared from Cloudflare's official repository or release page.
+```
+
+*(Note: For the Cloudflare tunnel option on Kali, install `cloudflared` from Cloudflare's official repository or release page.)*
+
+---
 
 ### 3. Windows (PowerShell)
-start.sh is built for Unix/Bash environments, so on Windows you install Git, PHP, and cloudflared and start the local PHP server directly (or run inside Git Bash / WSL):
 
-PowerShell
+**Step 1:** Install Git using `winget`.
+
+```powershell
 winget install -e --id Git.Git
+```
+
+**Step 2:** Install `cloudflared` using `winget`.
+
+```powershell
 winget install -e --id Cloudflare.cloudflared
+```
+
+**Step 3:** Install PHP using `winget`.
+
+```powershell
 winget install -e --id PHP.PHP.8.4
+```
+
+**Step 4:** Clone the repository.
+
+```powershell
 git clone [https://github.com/Ishan58775/eye-on-u.git](https://github.com/Ishan58775/eye-on-u.git)
+```
+
+**Step 5:** Enter the project folder.
+
+```powershell
 cd eye-on-u
+```
+
+**Step 6:** Create the `logs` directory.
+
+```powershell
 mkdir logs -Force
+```
+
+**Step 7:** Start the local PHP server.
+
+```powershell
 php -S 127.0.0.1:8080
-In a second PowerShell window, run cloudflared tunnel --url http://localhost:8080 if you need a temporary HTTPS tunnel during authorized testing.
+```
 
-🔒 Access Control Note
-Keep testing bound to localhost or authorized lab environments whenever possible.
+*(Note: Open a second PowerShell window and run `cloudflared tunnel --url http://localhost:8080` if you need a temporary HTTPS tunnel during authorized testing.)*
 
-Enforce server-side authentication or an access token in PHP (including on server.php) so unauthenticated requests cannot reach endpoints, and never store real passwords or secret keys inside a public GitHub repository.
+---
 
-⚠️ Disclaimer
-Created by ishan58775 for educational and authorized security awareness purposes only.
+## 🔒 Access Control Note
 
-Unauthorized capture of camera feeds or misuse of tunneling tools is strictly prohibited.
+- Keep testing restricted to `localhost` or authorized lab environments.
+- Enforce server-side authentication or an access token in PHP (including inside `server.php`) so unauthenticated requests cannot reach endpoints, and never commit real passwords or secret keys to a public GitHub repository.
 
-📌 Creator
-Creator / Channel: ishan58775
+---
 
-Repository: https://github.com/Ishan58775/eye-on-u.git
+## ⚠️ Disclaimer
+
+- Created by **ishan58775** for **educational and authorized security awareness** purposes only.
+- Unauthorized capture of camera feeds or misuse of tunneling tools is strictly prohibited.
+
+---
+
+## 📬 Connect & Creator
+
+- **Creator / Channel:** `ishan58775`
+- **Instagram:** [@ishan58775](https://instagram.com/ishan58775)
+- **Email:** [ishanking58775@gmail.com](mailto:ishanking58775@gmail.com)
+- **GitHub:** [https://github.com/Ishan58775](https://github.com/Ishan58775)
+- **Repository:** [https://github.com/Ishan58775/eye-on-u.git](https://github.com/Ishan58775/eye-on-u.git)
