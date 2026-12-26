@@ -23,7 +23,7 @@ git clone [https://github.com/Ishan58775/eye-on-u.git](https://github.com/Ishan5
 cd eye-on-u
 chmod +x start.sh
 bash start.sh
-2. Kali Linux
+ ### 2. Kali Linux
 Bash
 sudo apt update
 sudo apt install -y php openssh-client wget figlet inotify-tools git psmisc curl
@@ -33,7 +33,7 @@ chmod +x start.sh
 bash start.sh
 If you use the Cloudflare tunnel option on Kali, install cloudflared from Cloudflare's official repository or release page.
 
-3. Windows (PowerShell)
+### 3. Windows (PowerShell)
 start.sh is built for Unix/Bash environments, so on Windows you install Git, PHP, and cloudflared and start the local PHP server directly (or run inside Git Bash / WSL):
 
 PowerShell
