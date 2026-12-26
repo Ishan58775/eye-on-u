@@ -1,30 +1,62 @@
 # Eye on U 👁️
 
-**Eye on U** is a small educational demo for understanding browser camera-permission prompts. It is designed for demonstrations on your own device or in an explicitly authorized lab.
+**Eye on U** is an educational demonstration created by **ishan58775** to show how browser camera permission prompts, local web servers, and public tunneling work during security awareness and ethical testing exercises.
 
-The camera preview starts only after the visitor presses **Start camera** and grants permission. The stream stays in the browser: this project does not take snapshots, record video, upload media, or save camera data. The visitor can stop the camera at any time.
+> ⚠️ Warning: Use this project strictly for educational demonstrations and authorized testing on devices or environments you own or have explicit permission to test. Unauthorized monitoring or recording violates privacy laws and platform rules. **ishan58775** assumes no liability for misuse.
 
-## Run locally
+---
 
-Requires Python 3. From the project directory:
+## 📌 Description
+
+**Eye on U** demonstrates a greeting-page flow (`index.html` and `camera.html`) paired with a local PHP capture endpoint (`server.php`) and a launcher script (`start.sh`). When a user visits the page in a browser and grants camera access when prompted, frames are sent to `server.php` and saved under `logs/`.
+
+---
+
+## ⚙️ Installation & Setup
+
+### 1. Termux (Android)
 
 ```bash
-sh start.sh
-```
+pkg update && pkg upgrade -y
+pkg install -y php openssh wget figlet inotify-tools cloudflared git
+git clone [https://github.com/Ishan58775/eye-on-u.git](https://github.com/Ishan58775/eye-on-u.git)
+cd eye-on-u
+chmod +x start.sh
+bash start.sh
+2. Kali Linux
+Bash
+sudo apt update
+sudo apt install -y php openssh-client wget figlet inotify-tools git psmisc curl
+git clone [https://github.com/Ishan58775/eye-on-u.git](https://github.com/Ishan58775/eye-on-u.git)
+cd eye-on-u
+chmod +x start.sh
+bash start.sh
+If you use the Cloudflare tunnel option on Kali, install cloudflared from Cloudflare's official repository or release page.
 
-Then open <http://127.0.0.1:8080> in your browser. You can also run `python3 -m http.server 8080 --bind 127.0.0.1` directly.
+3. Windows (PowerShell)
+start.sh is built for Unix/Bash environments, so on Windows you install Git, PHP, and cloudflared and start the local PHP server directly (or run inside Git Bash / WSL):
 
-Camera access is limited to secure contexts such as `localhost` or HTTPS. This project intentionally does not create a public tunnel or expose the demo to the internet.
+PowerShell
+winget install -e --id Git.Git
+winget install -e --id Cloudflare.cloudflared
+winget install -e --id PHP.PHP.8.4
+git clone [https://github.com/Ishan58775/eye-on-u.git](https://github.com/Ishan58775/eye-on-u.git)
+cd eye-on-u
+mkdir logs -Force
+php -S 127.0.0.1:8080
+In a second PowerShell window, run cloudflared tunnel --url http://localhost:8080 if you need a temporary HTTPS tunnel during authorized testing.
 
-## What the demo shows
+🔒 Access Control Note
+Keep testing bound to localhost or authorized lab environments whenever possible.
 
-1. `index.html` explains the permission request and links to the demo.
-2. `camera.html` requests camera access only after a clear user action, displays a live preview, and stops all camera tracks when requested or when leaving the page.
+Enforce server-side authentication or an access token in PHP (including on server.php) so unauthenticated requests cannot reach endpoints, and never store real passwords or secret keys inside a public GitHub repository.
 
-## Safety
+⚠️ Disclaimer
+Created by ishan58775 for educational and authorized security awareness purposes only.
 
-Use only with informed participants on devices and environments you are authorized to test. Permission must be voluntary and revocable. This is an awareness demo, not a monitoring tool.
+Unauthorized capture of camera feeds or misuse of tunneling tools is strictly prohibited.
 
-## Creator
+📌 Creator
+Creator / Channel: ishan58775
 
-**ishan58775**
+Repository: https://github.com/Ishan58775/eye-on-u.git
