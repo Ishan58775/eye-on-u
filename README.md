@@ -36,7 +36,7 @@ pkg install -y php openssh wget figlet inotify-tools cloudflared git
 **Step 3:** Clone the repository.
 
 ```bash
-git clone [https://github.com/Ishan58775/eye-on-u.git](https://github.com/Ishan58775/eye-on-u.git)
+git clone https://github.com/Ishan58775/eye-on-u.git
 ```
 
 **Step 4:** Enter the project folder.
